@@ -1,0 +1,1510 @@
+BEGIN:VCALENDAR
+PRODID:-//Systems Journey//Stage 2 Algorithms & Applied Math//RU
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stage 2: Алгоритмы, Математика и Zig (Skie
+ na)
+X-WR-TIMEZONE:Europe/Moscow
+BEGIN:VTIMEZONE
+TZID:Europe/Moscow
+X-LIC-LOCATION:Europe/Moscow
+BEGIN:STANDARD
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0300
+TZNAME:MSK
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:s2w1-mon-20270111@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270111T074500
+DTEND;TZID=Europe/Moscow:20270111T084500
+SUMMARY:[S2W1 Пн] Скиена Гл. 1–2: Корректность\, к
+ онтрпримеры и Big-O
+DESCRIPTION:Цель: Научиться опровергать жадны
+ е эвристики контрпримерами и оценивать 
+ алгоритмы в модели RAM.\n\nЧто разобрать:\n- S
+ kiena Ch. 1 (1.1–1.6\, pp. 3–21): алгоритм vs эвристик
+ а\, поиск контрпримеров\, моделирование ч
+ ерез комбинаторные объекты.\n- Skiena Ch. 2 (2.1
+ –2.5\, pp. 31–45): модель вычислений RAM\, лучши
+ й/худший/средний случай\, O / Omega / Theta\, отно
+ шения доминирования.\n- NEN: [[Алгоритм vs Эв
+ ристика]]\, [[Моделирование задачи (Combinatoria
+ l Objects)]]\, [[Модель вычислений RAM]]\, [[O-нотац
+ ия (Big Oh Notation)]].\n\nЧто решить / написать:\n- П
+ исьменно: Skiena Ex. 1-5 (контрпримеры к 3 жадны
+ м эвристикам для Knapsack)\, Ex. 1-6 (контрпример
+  к жадному Set Cover).\n- Письменно: Skiena Ex. 2-8\, 2-9
+  (сравнение классов роста функций\, логар
+ ифмы и экспоненты).\n\nПовторение и связи: 
+ Сравни идеализированную модель RAM (памят
+ ь за 1 шаг) с реальной иерархией кэшей L1/L2/
+ DRAM и 64-байтной кэш-линией из Stage 1 (S1W6).\nГот
+ овность (DoD): Записаны контрпримеры к Ex. 1-5
+ /1-6 и решены сравнения асимптотик Ex. 2-8/2-9.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w1-wed-20270113@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270113T074500
+DTEND;TZID=Europe/Moscow:20270113T084500
+SUMMARY:[S2W1 Ср] Математика: Логика\, индукция 
+ и замкнутые формулы сумм
+DESCRIPTION:Цель: Отработать строгие доказате
+ льства по индукции\, от противного и свед
+ ение вложенных циклов к замкнутым сумма
+ м.\n\nЧто разобрать:\n- Skiena Ch. 1.4\, 1.6 (pp. 15–21) и
+  Ch. 2.6–2.8 (pp. 46–53): суммы прогрессий\, свойс
+ тва логарифмов\, быстрое возведение в ст
+ епень.\n- MIT 6.042J Part I & III (гл. Logical Formulas\, Mathemati
+ cal Data Types\, Induction\, Sums & Asymptotics): предикаты\, и
+ нъекция/сюръекция/биекция\, база и шаг ин
+ дукции.\n- NEN: [[Доказательство корректнос
+ ти (Индукция и Противоречие)]]\, [[Математи
+ ческие суммы и логарифмы]].\n\nЧто решить / 
+ написать:\n- Доказать по индукции: Skiena Ex. 1-
+ 9 (схема Горнера)\, Ex. 1-11 (корректность gcd Е
+ вклида)\, Ex. 1-12\, 1-13\, 1-16 (суммы i\, i^2 и геомет
+ рической прогрессии).\n- Вычислить точные
+  суммы циклов: Skiena Ex. 2-2 (Pesky — тройной цик
+ л) и Ex. 2-5 (цикл с удвоением x = 2x -> сходимос
+ ть ряда к Theta(n)).\n\nПовторение и связи: Сво
+ йства битовых сдвигов и логарифма разря
+ дности числа из S1W2 (целочисленная арифме
+ тика).\nГотовность (DoD): На бумаге/в заметк
+ е оформлены 4 доказательства по индукции
+  и выведены точные формулы для Ex. 2-2 и 2-5.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w1-fri-20270115@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270115T074500
+DTEND;TZID=Europe/Moscow:20270115T084500
+SUMMARY:[S2W1 Пт] Zig Практика: Monotonic-бенчмарк и с
+ читающий аллокатор
+DESCRIPTION:Цель: Собрать переиспользуемый ст
+ енд замера времени и аллокаций в Zig для в
+ сех спринтов Stage 2.\n\nЧто разобрать:\n- Повт
+ орить интерфейс std.mem.Allocator (VTable: alloc\, resize\, 
+ remap\, free) из S1W14 и монотонные часы Linux из S1W6.
+ \n- Структура каталога: w01-analysis/ (bench.zig\, counti
+ ng_allocator.zig).\n\nЧто решить / написать:\n- Реал
+ изовать CountingAllocator (обертка над базовым а
+ ллокатором\, считающая число вызовов alloc/
+ free\, пиковый и текущий объем байт).\n- Реал
+ изовать статистический раннер bench(fn\, inputs
+ ): прогрев (warmup)\, N прогонов\, расчет min / media
+ n / mean времени в наносекундах и контроль у
+ течек.\n- Написать zig test для проверки точн
+ ости счетчика байт и нулевого оверхеда н
+ а stack-only функциях.\n\nПовторение и связи: П
+ рямое закрепление S1W14 (кастомные аллокат
+ оры VTable) и S1W6 (монотонный таймер vDSO).\nГото
+ вность (DoD): zig test проходит\; стенд печатае
+ т медиану времени\, число аллокаций и отн
+ ошение T(2N)/T(N).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w1-sat-20270116@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270116T093000
+DTEND;TZID=Europe/Moscow:20270116T120000
+SUMMARY:[S2W1 Сб] Zig Лаба M1: Задачи Скиены (Гл. 1–2
+ ) и эмпирическая асимптотика
+DESCRIPTION:Цель: Проверить математические оц
+ енки сложности экспериментально в Zig и р
+ ешить задачи конца глав 1–2.\n\nЧто разобр
+ ать:\n- Skiena Ch. 1.1 (TSP эвристики\, pp. 5–7)\, Ch. 2.7.5
+  (Fast Exponentiation\, p. 50)\, блок Exercises 1.10 и 2.11.\n\nЧт
+ о решить / написать:\n- Математика в коде (Z
+ ig): прогнать через пятничный bench эталоны O
+ (log n)\, O(n)\, O(n log n)\, O(n^2) на удвоении входов N 
+ -> 2N\; замерить отношения T(2N)/T(N) (1\, 2\, ~2+\, 4) 
+ и поймать скачок задержки на границах L1/L
+ 2/DRAM.\n- Математика в коде (Zig): реализовать 
+ схему Горнера (Ex. 1-9) против наивного возв
+ едения в степень (Ex. 2-6) и быстрое возведе
+ ние в степень за O(log n) (Ch. 2.7.5)\; сверить чис
+ ло умножений.\n- Задачи Скиены на Zig: Ex. 1-30 (
+ сравнить на случайных 2D-точках две эврис
+ тики TSP — Nearest Neighbor и Closest Pair)\, Ex. 1-32 (целоч
+ исленное деление через битовые сдвиги б
+ ез / и *)\, Programming Challenge 1-1 (3n + 1 Collatz max cycle length)
+ .\n\nПовторение и связи: Связь арифметики 
+ сдвигов (S1W2) с Ex. 1-32 и ступенек кэш-памяти 
+ (S1W6) с расхождением модели RAM и реального 
+ железа.\nГотовность (DoD): Решены задачи 1-30\
+ , 1-32\, Горнер/FastPow\, таблица T(2N)/T(N) оформлен
+ а в модульную заметку спринта S2W1 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w2-mon-20270118@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270118T074500
+DTEND;TZID=Europe/Moscow:20270118T084500
+SUMMARY:[S2W2 Пн] Скиена Гл. 3.1–3.3: Массивы\, связ
+ ные списки\, стеки и очереди
+DESCRIPTION:Цель: Систематизировать компромис
+ сы непрерывной (contiguous) и связной (linked) пам
+ яти и базовых контейнеров.\n\nЧто разобра
+ ть:\n- Skiena Ch. 3.1–3.3 (pp. 69–80): массивы vs указа
+ тели\, пространственная локальность\, ов
+ ерхед указателей\, стеки\, очереди\, абстр
+ акция словаря (6 базовых операций).\n- Skiena C
+ atalog 15.1 (Dictionaries\, pp. 440–444 — обзорно: сравне
+ ние неотсортированного/отсортированног
+ о массива и списков).\n- NEN: [[Массивы vs Связ
+ ные списки]]\, [[Стеки и Очереди]].\n\nЧто реш
+ ить / написать:\n- Письменно составить таб
+ лицу асимптотики Search / Insert / Delete / Min / Max / Suc
+ cessor для 4 реализаций словаря из Ch. 3.3 (неот
+ сортированный/отсортированный массив\, 
+ односвязный/двусвязный список).\n- Разобр
+ ать Skiena Ex. 3-7 (удаление узла из односвязно
+ го списка за O(1) копированием данных след
+ ующего узла и граничный случай хвоста).\n\
+ nПовторение и связи: Вспомни устройство E
+ xplicit Free List внутри свободных блоков кучи (S
+ 1W14) и 16-байтное выравнивание структур с у
+ казателями в x86-64 (S1W5).\nГотовность (DoD): Зап
+ олнена таблица 6 операций словаря по пам
+ яти без подглядывания\, разобран трюк и о
+ граничения Ex. 3-7.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w2-wed-20270120@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270120T074500
+DTEND;TZID=Europe/Moscow:20270120T084500
+SUMMARY:[S2W2 Ср] Математика: Амортизационный а
+ нализ и метод потенциалов (Phi)
+DESCRIPTION:Цель: Научиться строго доказывать 
+ амортизированную сложность O(1) тремя мет
+ одами: группировки\, предоплаты и потенц
+ иалов.\n\nЧто разобрать:\n- Skiena Ch. 3.1.1 (удвое
+ ние динамического массива и сумма геоме
+ трического ряда копирований\, pp. 70–71).\n- А
+ мортизационный анализ: метод группировк
+ и (Aggregate)\, метод банковских кредитов (Account
+ ing) и метод потенциалов Тарьяна (c_hat_i = c_i + 
+ Phi(D_i) - Phi(D_{i-1})\, где Phi(D_i) >= Phi(D_0)).\n- Повторе
+ ние сумм геометрических рядов из S2W1 (MIT 6.0
+ 42J Sums & Asymptotics).\n\nЧто решить / написать:\n- Д
+ оказать через функцию потенциала Phi(n\, m) =
+  2n - m\, что вставка с удвоением буфера сто
+ ит амортизированно <= 3 операций.\n- Доказа
+ ть через Phi(S_in\, S_out) = 2 * |S_in|\, что очередь н
+ а двух стеках выполняет enqueue и dequeue за O(1) 
+ амортизированно.\n- Решить письменно Skiena 
+ Ex. 3-5: (a) построить патологическую серию in
+ sert/delete при сжатии массива на пороге < 1/2 (O(
+ n) на операцию)\; (b) доказать O(1) амортизиро
+ ванную стоимость при сжатии на пороге <= 1
+ /4.\n\nПовторение и связи: Использует замкн
+ утую сумму геометрической прогрессии из
+  прошлой среды (S2W1).\nГотовность (DoD): Запис
+ аны доказательства через Phi для динамиче
+ ского массива (рост + сжатие 1/4 из Ex. 3-5) и о
+ череди на двух стеках.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w2-fri-20270122@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270122T074500
+DTEND;TZID=Europe/Moscow:20270122T084500
+SUMMARY:[S2W2 Пт] Zig Практика: Обобщенные Stack(T) и 
+ DoublyLinkedList(T)
+DESCRIPTION:Цель: Реализовать с нуля generic-конте
+ йнеры в Zig с явной инъекцией аллокатора\, 
+ сжатием 1/4 и строгим deinit.\n\nЧто разобрать:
+ \n- Структура каталога: w02-data-structures/ (stack.zig\,
+  linked_list.zig).\n- Идиоматика comptime-дженериков Z
+ ig: fn Stack(comptime T: type) type\, errdefer при аллокациях
+ \, опциональные указатели ?*Node.\n\nЧто реши
+ ть / написать:\n- Написать Stack(T) на динамич
+ еском срезе с ростом x2 и сжатием на порог
+ е 1/4 (по доказательству из Ex. 3-5) + инъекция
+  Allocator.\n- Написать DoublyLinkedList(T) (pushFront\, pushBack\
+ , popFront\, popBack\, remove(*Node) за O(1)) без утечек пам
+ яти.\n- Прогнать тесты через std.testing.allocator и
+  CountingAllocator из S2W1 (проверка 0 утечек и точн
+ ого числа реаллокаций).\n\nПовторение и св
+ язи: Переиспользует CountingAllocator из S2W1 и пра
+ ктику указателей ? / .? / .* из S1W14 (Weak Spot в WILT)
+ .\nГотовность (DoD): zig test зеленый для Stack(T) и 
+ DoublyLinkedList(T)\, утечек памяти = 0.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w2-sat-20270123@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270123T093000
+DTEND;TZID=Europe/Moscow:20270123T120000
+SUMMARY:[S2W2 Сб] Zig Лаба M2: Задачи Скиены (Гл. 3.1
+ –3.3)\, Phi-стенд и интрузивный список
+DESCRIPTION:Цель: Закрепить линейные структур
+ ы задачами Скиены\, проверить неравенств
+ о потенциала в коде и замерить цену pointer-c
+ hasing.\n\nЧто разобрать:\n- Skiena Ch. 3.10 Exercises (3-1..3
+ -10\, pp. 103–104)\; концепция интрузивных спис
+ ков (узел встраивается внутрь полезной с
+ труктуры\, как в ядре Linux и stdlib Zig).\n\nЧто ре
+ шить / написать:\n- Математика в коде (Zig): и
+ нструментировать Stack(T) счетчиком реальн
+ ых копирований c_i и потенциалом Phi_i\; на с
+ ерии из 100000 смешанных push/pop проверить assert
+ (c_i + Phi_i - Phi_{i-1} <= 3) для сжатия 1/4 и показать
+  нарушение на пороге 1/2 (Ex. 3-5).\n- Задачи Ск
+ иены на Zig: Ex. 3-1 (валидатор вложенных скоб
+ ок\, возвращающий точный индекс первой о
+ шибочной скобки)\, Ex. 3-3 (разворот односвя
+ зного списка in-place за O(n) и O(1) памяти)\, Ex. 3-4
+  (MinStack с push\, pop и findMin за строгий O(1) в худше
+ м случае).\n- Системный бенчмарк (через bench
+  из S2W1): сравнить обход и фильтрацию 10^6 эл
+ ементов в непрерывном массиве\, обычном D
+ oublyLinkedList и интрузивном списке / RingBuffer на 
+ битовой маске степени двойки (idx & (cap - 1)).\n
+ \nПовторение и связи: Прямая перекличка с
+  S1W6 (промахи кэша при pointer chasing)\, S1W16 (Bounded Ri
+ ngBuffer) и S2W1 (bench + CountingAllocator).\nГотовность (DoD)
+ : Решены Ex. 3-1\, 3-3\, 3-4\, 3-5 в коде\, сняты заме
+ ры массив vs список\, оформлена заметка S2W2
+  + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w3-mon-20270125@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270125T074500
+DTEND;TZID=Europe/Moscow:20270125T084500
+SUMMARY:[S2W3 Пн] Скиена Гл. 3.4–3.5 и 4.3: BST\, бинарн
+ ые кучи и Heapsort
+DESCRIPTION:Цель: Разобрать устройство деревь
+ ев поиска\, инвариант бинарной кучи в пло
+ ском массиве и пирамидальную сортировку
+ .\n\nЧто разобрать:\n- Skiena Ch. 3.4–3.5 (pp. 81–88): BST
+  (поиск\, вставка\, удаление узла с 0/1/2 дет
+ ьми)\, деградация BST в список O(n) и идея бал
+ ансировки\; абстракция Priority Queue.\n- Skiena Ch. 4.
+ 3 (pp. 115–124): куча в массиве без указателей 
+ (родитель/дети по индексам)\, siftUp / siftDown\, ex
+ tractMin\, сортировка Heapsort in-place.\n- NEN: [[Деревь
+ я двоичного поиска (BST)]]\, [[Очереди с прио
+ ритетом (Priority Queues)]]\, [[Сортировка кучей (He
+ apsort)]].\n\nЧто решить / написать:\n- Письменн
+ о: Skiena Ex. 3-16 (посчитать storage efficiency ratio — до
+ лю полезных данных к памяти указателей в
+  бинарных деревьях).\n- Письменно: Skiena Ex. 4-1
+ 9 (сравнить max-heap и отсортированный масси
+ в для операций findMax\, delete\, build\, findMin).\n\nПов
+ торение и связи: Сравни дерево на указат
+ елях (3 указателя по 8 байт на узел в x86-64\, S
+ 1W5) с неявной адресацией кучи в плоском м
+ ассиве из S2W2.\nГотовность (DoD): Просчитаны 
+ накладные расходы памяти Ex. 3-16\, решена з
+ адача Ex. 4-19\, понят алгоритм удаления узл
+ а с 2 детьми в BST.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w3-wed-20270127@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270127T074500
+DTEND;TZID=Europe/Moscow:20270127T084500
+SUMMARY:[S2W3 Ср] Математика: Оценки высоты дер
+ евьев и ряд сборки кучи за O(n)
+DESCRIPTION:Цель: Вывести логарифмические гра
+ ницы высоты дерева и строго доказать лин
+ ейную сходимость алгоритма Флойда build_heap
+ .\n\nЧто разобрать:\n- Skiena Ch. 4.3.4 (Faster Heap Construct
+ ion\, pp. 122–124) и Ch. 2.7.2 (Logarithms and Trees\, p. 49).\n- MIT 6
+ .042J Part III (Sums & Asymptotics): дифференцирование г
+ еометрического ряда для вычисления сумм
+ ы sum_{h>=1} h / 2^h = 2.\n\nЧто решить / написать:\n- 
+ Доказать границы высоты бинарного дерев
+ а на n узлах: мин. ceil(log2(n + 1)) и макс. n.\n- Выв
+ ести замкнутую оценку числа обменов в buil
+ d_heap снизу вверх: sum_{h=0}^{floor(log2 n)} ceil(n / 2^{h+1}) 
+ * O(h) <= 2n = O(n) против O(n log n) при поштучной вс
+ тавке.\n- Вывести индексные формулы родит
+ еля и k-го ребенка для обобщенной d-арной 
+ кучи в 0-индексированном массиве (parent = (i -
+  1) / d\, child_k = d * i + k + 1) и оценить глубину log_d(
+ n) vs цену siftDown d * log_d(n).\n\nПовторение и связ
+ и: Прямое применение техники суммирован
+ ия рядов и индукции из S2W1.\nГотовность (DoD)
+ : Доказана граница <= 2n обменов для build_heap 
+ и выведены индексные формулы для d-арной 
+ кучи (d = 4).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w3-fri-20270129@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270129T074500
+DTEND;TZID=Europe/Moscow:20270129T084500
+SUMMARY:[S2W3 Пт] Zig Практика: Плоская MinHeap(T\, Contex
+ t) и in-place Heapsort
+DESCRIPTION:Цель: Написать универсальную бина
+ рную кучу в плоском массиве (которая поз
+ же станет движком Дейкстры в S2W7) и in-place Hea
+ psort.\n\nЧто разобрать:\n- Структура каталог
+ а: w03-trees-heaps/ (heap.zig\, heapsort.zig).\n- Передача ком
+ паратора comptime lessThanFn в Zig для переиспольз
+ ования одной структуры как MinHeap и MaxHeap.\n\n
+ Что решить / написать:\n- Реализовать BinaryHe
+ ap(T\, lessThan): push (siftUp)\, pop (siftDown)\, peek\, replaceTop и л
+ инейный initFromSlice (build_heap Флойда за O(n)).\n- Ре
+ ализовать in-place heapsort(T\, slice\, lessThan) с 0 допол
+ нительных аллокаций в куче (проверить че
+ рез CountingAllocator из S2W1).\n- Покрыть граничные 
+ тесты: пустой срез\, 1 элемент\, все дублик
+ аты\, обратно отсортированный массив.\n\nП
+ овторение и связи: Опора на динамический
+  буфер из S2W2 и проверку нулевых аллокаци
+ й CountingAllocator из S2W1.\nГотовность (DoD): zig test пр
+ оходит\; BinaryHeap готова к переиспользовани
+ ю в графовых алгоритмах S2W7 и планировщик
+ е S2W9.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w3-sat-20270130@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270130T093000
+DTEND;TZID=Europe/Moscow:20270130T120000
+SUMMARY:[S2W3 Сб] Zig Лаба M3: Задачи Скиены (Top-K\, K-w
+ ay Merge\, Медиана) и 4-арная куча
+DESCRIPTION:Цель: Решить классические потоков
+ ые задачи на кучах из конца глав 3–4 и сра
+ внить кэш-выровненную 4-арную кучу с бина
+ рной.\n\nЧто разобрать:\n- Skiena Exercises 3.10 (3-12\, 3
+ -17\, 3-22\, pp. 104–105) и 4.9 (4-17\, 4-18\, p. 142)\; Catalog 15.2 (
+ Priority Queues\, pp. 445–447).\n\nЧто решить / написат
+ ь:\n- Математика в коде (Zig): проверить на м
+ ассиве из 10^6 элементов\, что счетчик siftDown
+ -шагов в build_heap строго <= 2N\; реализовать 4-а
+ рную кучу (d = 4\, все 4 ребенка u64 = 32B ложатс
+ я в одну 64B кэш-линию!) и замерить ускорен
+ ие pop() против бинарной кучи через bench из S2
+ W1.\n- Задачи Скиены на Zig: Ex. 4-17 (поиск k наим
+ еньших элементов за O(n + k log n) и потоковый 
+ вариант за O(n log k) через MaxHeap размера k).\n- З
+ адачи Скиены на Zig: Ex. 4-18 (слияние k отсорт
+ ированных потоков за O(n log k) — базовый ме
+ ханизм компакции SSTables/LSM-деревьев для Stage
+  3 DDIA Ch. 3!) и Ex. 3-22 (потоковая медиана за O(log 
+ n) на паре MaxHeap + MinHeap).\n\nПовторение и связи
+ : Связь 64-байтной кэш-линии и ветвлений (S1
+ W4\, S1W6) с выигрышем 4-арной кучи над бинарн
+ ой.\nГотовность (DoD): Решены Ex. 4-17\, 4-18\, 3-22\, 
+ проведен бенчмарк d=2 vs d=4 кучи\, упакована
+  заметка S2W3 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w4-mon-20270201@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270201T074500
+DTEND;TZID=Europe/Moscow:20270201T084500
+SUMMARY:[S2W4 Пн] Скиена Гл. 3.7 и Гл. 6: Хеш-таблиц
+ ы\, фильтр Блума и Рабин-Карп
+DESCRIPTION:Цель: Освоить устройство хеш-табли
+ ц (цепочки vs открытая адресация)\, вероят
+ ностных фильтров и полиномиального хеша
+  строк.\n\nЧто разобрать:\n- Skiena Ch. 3.7 (pp. 93–97)
+ : функции хеширования\, цепочки (chaining) vs о
+ ткрытая адресация (linear probing)\, дедупликац
+ ия\, канонизация.\n- Skiena Ch. 6.3–6.5\, 6.7 (pp. 181–18
+ 9): почему хеширование — рандомизированн
+ ый алгоритм\, Bloom Filters\, полиномиальный rolli
+ ng hash Рабина-Карпа.\n- NEN: [[Хеширование и Хе
+ ш-таблицы]].\n\nЧто решить / написать:\n- Раз
+ обрать проблему удаления в открытой адр
+ есации: почему простое зануление ячейки 
+ ломает поиск и как работают tombstones vs backward-
+ shift deletion (Robin Hood).\n- Письменно разобрать Skie
+ na Ex. 6-8 (поиск пар циклических сдвигов сло
+ в — rotodromes за ожидаемое линейное время че
+ рез канонизацию/хеширование).\n\nПовторен
+ ие и связи: Сравни цепочки на указателях 
+ (промахи кэша из S2W2) с линейным пробирова
+ нием внутри одной 64-байтной кэш-линии (S1W6
+ ).\nГотовность (DoD): Понята механика linear probi
+ ng с удалением\, фильтра Блума и скользяще
+ го хеша Рабина-Карпа за O(n + m).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w4-wed-20270203@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270203T074500
+DTEND;TZID=Europe/Moscow:20270203T084500
+SUMMARY:[S2W4 Ср] Математика: Вероятности\, пара
+ докс дней рождения и вывод фильтра Блума
+DESCRIPTION:Цель: Овладеть вероятностным анал
+ изом коллизий (Balls-and-Bins\, Birthday Paradox) и выве
+ сти оптимальные параметры фильтра Блума
+ .\n\nЧто разобрать:\n- Skiena Ch. 6.1–6.2\, 6.4–6.5 (pp. 1
+ 72–185): вероятностное пространство\, неза
+ висимость\, матожидание и дисперсия\, лин
+ ейность матожидания\, Balls and Bins\, Coupon Collector\
+ , Birthday Paradox.\n- MIT 6.042J Part III–IV (Counting\, Events & Proba
+ bility\, Random Variables\, Expectation): биномиальные коэ
+ ффициенты\, аппроксимация 1 - x <= e^{-x}\, инди
+ каторные случайные величины.\n\nЧто решит
+ ь / написать:\n- Вывести оценку парадокса 
+ дней рождения p(коллизия) ~ 1 - exp(-n^2 / (2M)) и п
+ орог sqrt(2 M ln 2)\; решить Skiena Ex. 6-5 (оценка чис
+ ла песен Beatles по первой повторной песне).\
+ n- Решить Skiena Ex. 6-12: вывести вероятность л
+ ожноположительного срабатывания фильтр
+ а Блума p ~ (1 - e^{-kn/m})^k и через производную 
+ найти оптимальное число хеш-функций k = (m 
+ / n) * ln 2.\n- Посчитать через линейность мат
+ ожидания ожидаемое число бросков в зада
+ че сборщика купонов (Coupon Collector: M * H_M ~ M ln M).
+ \n\nПовторение и связи: Использует гармон
+ ический ряд H_n ~ ln n и свойства экспонент/л
+ огарифмов из S2W1.\nГотовность (DoD): Выведен
+ а формула k = (m/n) ln 2 (Ex. 6-12)\, решена задача Ex
+ . 6-5 и понят вывод M ln M для Coupon Collector.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w4-fri-20270205@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270205T074500
+DTEND;TZID=Europe/Moscow:20270205T084500
+SUMMARY:[S2W4 Пт] Zig Практика: Open-Addressing HashMap(K\, V) и
+  битовый BloomFilter
+DESCRIPTION:Цель: Построить с нуля хеш-таблицу 
+ с открытой адресацией и компактный бито
+ вый фильтр Блума в Zig.\n\nЧто разобрать:\n- С
+ труктура каталога: w04-hashing-probabilistic/ (hashmap.zig
+ \, bloom.zig).\n- Двойное хеширование Кирша-Мит
+ ценмахера h_i(x) = h1(x) + i * h2(x) для генерации k 
+ хешей фильтра Блума из одной пары Wyhash/FNV-1
+ a.\n\nЧто решить / написать:\n- Реализовать Ha
+ shMap(K\, V) с линейным пробированием\, tombstone и
+ ли backward-shift удалением и автоматическим р
+ ехешированием при load factor > 0.7.\n- Реализова
+ ть битово-упакованный BloomFilter на срезе []u64
+  (установка и проверка бита через сдвиг и
+  маску 1 << @as(u6\, bit_idx)) с конструктором по ц
+ елевым (n\, false_positive_rate).\n- Написать zig test: от
+ сутствие false negatives у BloomFilter\, корректность
+  удаления и поиска при длинных кластерах
+  коллизий в HashMap.\n\nПовторение и связи: Со
+ четает битовые маски u6 из S1W2/S1W17 (hexdump) с г
+ еометрическим ростом буфера из S2W2.\nГото
+ вность (DoD): zig test зеленый для HashMap(K\, V) и Bloom
+ Filter\, утечек памяти = 0.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w4-sat-20270206@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270206T093000
+DTEND;TZID=Europe/Moscow:20270206T120000
+SUMMARY:[S2W4 Сб] Zig Лаба M4: Задачи Скиены (LRU Cache\,
+  Рабин-Карп) и симуляция коллизий
+DESCRIPTION:Цель: Соединить структуры прошлых 
+ недель в O(1) LRU-кэш\, реализовать Рабина-Ка
+ рпа и сверить теорию вероятностей с Монт
+ е-Карло экспериментом.\n\nЧто разобрать:\n-
+  Skiena Ch. 6.7 (Rabin-Karp\, pp. 188–189) и Ch. 6.11 Exercises (6-6\, 
+ 6-7\, 6-10\, 6-12\, pp. 194–195).\n\nЧто решить / написа
+ ть:\n- Математика в коде (Zig): симуляция Balls-
+ and-Bins (макс. загрузка корзины при M шарах в
+  M корзинах) + замер эмпирического false-positiv
+ e rate твоего BloomFilter при k = 1..12 против теорет
+ ической кривой (1 - e^{-kn/m})^k (проверка миним
+ ума в точке k = (m/n) ln 2).\n- Задачи Скиены на Zi
+ g: Ex. 6-7 (спроектировать и реализовать LRUCach
+ e с get и put за O(1)\, объединив сегодняшнюю Hash
+ Map и интрузивный DoublyLinkedList из S2W2!).\n- Задач
+ и Скиены на Zig: алгоритм Рабина-Карпа со с
+ кользящим модульным хешем за O(n + m) (Ch. 6.7 / 
+ LeetCode 6-2) и Ex. 6-10 (равномерный генератор rand1
+ 0 из rand7 через rejection sampling)\; бонус при налич
+ ии времени — Count-Min Sketch (4x1024 счетчика для h
+ eavy hitters).\n\nПовторение и связи: Прямой син
+ тез S2W2 (DoublyLinkedList) + S2W4 (HashMap) в LRUCache и задел 
+ под LSM-деревья и Cilium eBPF maps в Stage 3.\nГотовно
+ сть (DoD): Работают LRUCache (Ex. 6-7)\, Рабин-Карп и
+  rand10 (Ex. 6-10)\, график/таблица точности BloomFil
+ ter добавлены в заметку S2W4 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w5-mon-20270208@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270208T074500
+DTEND;TZID=Europe/Moscow:20270208T084500
+SUMMARY:[S2W5 Пн] Скиена Гл. 4 и 5.1–5.2: Quicksort\, Mergesor
+ t и вариации бинарного поиска
+DESCRIPTION:Цель: Освоить сортировку как базов
+ ый строительный блок алгоритмов и безош
+ ибочную работу с инвариантами границ би
+ нарного поиска.\n\nЧто разобрать:\n- Skiena Ch. 4
+ .1–4.2\, 4.5–4.7 (pp. 109–115\, 127–138): применения с
+ ортировки\, стабильность\, Mergesort\, рандоми
+ зированный Quicksort (Las Vegas)\, Bucketing/Radix и нижня
+ я оценка Omega(n log n).\n- Skiena Ch. 5.1–5.2 (pp. 148–151): 
+ бинарный поиск\, подсчет вхождений через
+  левую/правую границу (lower_bound / upper_bound)\, од
+ носторонний (экспоненциальный) поиск\, п
+ оиск корня по монотонному предикату.\n- NEN
+ : [[Сортировка слиянием (Mergesort)]]\, [[Быстрая
+  сортировка (Quicksort)]]\, [[Распределяющая со
+ ртировка (Bucketing)]]\, [[Бинарный поиск и его 
+ вариации]].\n\nЧто решить / написать:\n- Пись
+ менно: сравнить Heapsort (S2W3)\, Mergesort и Quicksort по
+  памяти\, стабильности\, худшему случаю и 
+ дружелюбности к кэшу CPU.\n- Сформулироват
+ ь полуоткрытый инвариант [low\, high) для lower_b
+ ound\, исключающий бесконечный цикл и пере
+ полнение (low + (high - low) / 2).\n\nПовторение и св
+ язи: Связь Las Vegas рандомизации Quicksort с вер
+ оятностями из S2W4 и переполнением целых п
+ ри (low + high) / 2 из S1W2.\nГотовность (DoD): Записа
+ н полуоткрытый инвариант lower_bound/upper_bound и 
+ понята разница разбиений Ломуто\, Хоара 
+ и 3-way partition.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w5-wed-20270210@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270210T074500
+DTEND;TZID=Europe/Moscow:20270210T084500
+SUMMARY:[S2W5 Ср] Математика: Рекуррентные соот
+ ношения\, Master Theorem и анализ Quicksort
+DESCRIPTION:Цель: Научиться решать рекуррентн
+ ости методом дерева рекурсии и Master Theorem и
+  вывести 2n ln n сравнений Quicksort.\n\nЧто разоб
+ рать:\n- Skiena Ch. 5.3–5.4 (pp. 152–155) и Ch. 4.6.1\, 4.7.1 (pp
+ . 132–134\, 137).\n- MIT 6.042J Part III–IV (Recurrences\, Sums & Asym
+ ptotics / Stirling's formula\, Expectation): T(n) = a T(n/b) + f(n)\, тр
+ и случая Master Theorem\, дерево решений n! и фор
+ мула Стирлинга log2(n!) = Theta(n log n).\n- NEN: [[Реку
+ ррентные соотношения и Master Theorem]].\n\nЧто р
+ ешить / написать:\n- Решить по Master Theorem и де
+ ревом рекурсии: T(n)=2T(n/2)+n (Mergesort)\, T(n)=T(n/2)+1 (B
+ inary Search)\, T(n)=2T(n/2)+1 (обход дерева)\, T(n)=3T(n/2)+n 
+ (Карацуба)\, T(n)=T(n/2)+n (Quickselect avg).\n- Письменн
+ о: Skiena Ex. 4-22 (число сравнений при разбиени
+ и ровно по медиане vs 1/3 : 2/3)\, Ex. 4-25 (сколько
+  максимум раз сравниваются элементы z_i и 
+ z_j в Quicksort — 1 раз!) и Ex. 6-11 (вероятность сба
+ лансированного альфа-разбиения).\n- Через
+  индикаторные величины из Ex. 4-25 вывести м
+ атожидание числа сравнений E[X] = sum_{i<j} 2 / (j
+  - i + 1) ~ 2n ln n.\n\nПовторение и связи: Опирает
+ ся на линейность матожидания из S2W4 и оце
+ нку гармонического ряда H_n ~ ln n из S2W1.\nГот
+ овность (DoD): Решены 5 рекуррентностей\, за
+ дачи Ex. 4-22\, 4-25\, 6-11 и записан вывод 2n ln n.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w5-fri-20270212@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270212T074500
+DTEND;TZID=Europe/Moscow:20270212T084500
+SUMMARY:[S2W5 Пт] Zig Практика: In-place Quicksort (median-of-3 +
+  cutoff) и lowerBound
+DESCRIPTION:Цель: Написать быструю производст
+ венную сортировку в Zig и эталонные прими
+ тивы бинарного поиска.\n\nЧто разобрать:\n-
+  Структура каталога: w05-sorting-search/ (quicksort.zig\,
+  binary_search.zig).\n- Оптимизации Quicksort: разбиени
+ е Хоара\, выбор опорного элемента median-of-thr
+ ee\, отсечка малых подмассивов (<= 16 элемен
+ тов) сортировкой вставками и рекурсия в 
+ меньшую половину (гарантия стека O(log n)\, Ex
+ . 4-26).\n\nЧто решить / написать:\n- Реализова
+ ть quicksort(T\, slice\, lessThan) с median-of-three\, insertion-sort c
+ utoff и ограничением глубины стека вызовов
+  O(log n).\n- Реализовать обобщенные lowerBound\, upp
+ erBound и partitionPoint (бинарный поиск по любому 
+ монотонному булеву предикату).\n- Написат
+ ь zig test: пустые/единичные срезы\, уже отсо
+ ртированный массив\, массив из одинаковы
+ х элементов (проверка отсутствия квадра
+ тичной деградации!).\n\nПовторение и связи
+ : Связь insertion-sort cutoff на малых срезах с L1-кэ
+ шем и предсказателем ветвлений CPU из Stage 1
+  (S1W4\, S1W6\, S1W8).\nГотовность (DoD): zig test зелены
+ й\; quicksort не уходит в O(n^2) на отсортированн
+ ых и константных массивах\, стек огранич
+ ен O(log n).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w5-sat-20270213@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270213T093000
+DTEND;TZID=Europe/Moscow:20270213T120000
+SUMMARY:[S2W5 Сб] Zig Лаба M5: Задачи Скиены (Quickselect
+  p99\, интервалы\, поиск) и тест 2n ln n
+DESCRIPTION:Цель: Отработать задачи конца глав
+  4–5 (порядковые статистики\, слияние инт
+ ервалов\, нетривиальный бинарный поиск) 
+ и проверить константу 2n ln n.\n\nЧто разобра
+ ть:\n- Skiena Exercises 4.9 (4-14\, 4-21\, 4-23\, pp. 142–143) и 5.10
+  (5-1\, 5-4\, 5-5\, p. 167)\; Catalog 17.1–17.3 (Sorting\, Searching\, M
+ edian and Selection\, pp. 506–516).\n\nЧто решить / напис
+ ать:\n- Математика в коде (Zig): подсчитать с
+ реднее число сравнений рандомизированн
+ ого Quicksort на N = 10^3..10^6 и проверить сходимо
+ сть отношения comparisons / (N * ln N) -> 2.0\; сравнит
+ ь время с твоим Heapsort из S2W3.\n- Задачи Скиен
+ ы (Гл. 4) на Zig: Ex. 4-21 (Quickselect за ожидаемое O(n) 
+ для расчета процентилей задержек p50 / p95 / 
+ p99 без полной сортировки — пригодится в S
+ 3W1!)\, Ex. 4-14 (слияние пересекающихся интерв
+ алов за O(n log n))\, Ex. 4-23 (голландский флаг — 
+ 3-way partition за O(n)).\n- Задачи Скиены (Гл. 5) на Zi
+ g: Ex. 5-1 (поиск максимума/элемента в циклич
+ ески сдвинутом отсортированном массиве 
+ за O(log n)) и Ex. 5-4 (поиск пика унимодального 
+ массива за O(log n)).\n\nПовторение и связи: Ср
+ авнение с Heapsort (S2W3) на одном стенде bench (S2W1
+ )\; lowerBound ляжет в основу кольца Consistent Hashing 
+ в Stage 3 (S3W6).\nГотовность (DoD): Решены Ex. 4-14\, 4-
+ 21\, 4-23\, 5-1\, 5-4\, подтверждена константа ~2n ln
+  n\, оформлена заметка S2W5 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w6-mon-20270215@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270215T074500
+DTEND;TZID=Europe/Moscow:20270215T084500
+SUMMARY:[S2W6 Пн] Скиена Гл. 7: Представления гра
+ фов\, BFS\, DFS и топологическая сортировка
+DESCRIPTION:Цель: Освоить моделирование систе
+ м в виде графов\, обходы в ширину/глубину 
+ и топологическую сортировку DAG.\n\nЧто раз
+ обрать:\n- Skiena Ch. 7.1–7.10 (pp. 197–234): виды граф
+ ов\, матрица смежности vs списки смежност
+ и\, BFS (связность\, кратчайший путь в невзв
+ ешенном графе\, двудольность)\, DFS (циклы\, 
+ точки сочленения)\, орграфы (топологичес
+ кая сортировка\, компоненты сильной связ
+ ности SCC).\n- Skiena Catalog 15.4 (Graph Data Structures\, pp. 452
+ –455).\n- NEN: [[Обход в ширину (BFS)]]\, [[Обход в г
+ лубину (DFS)]].\n\nЧто решить / написать:\n- Пис
+ ьменно: Skiena Ex. 7-7 (описать графы\, где в сос
+ тоянии discovered одновременно находится Theta(
+ n) вершин при BFS и при DFS — оценка пиковой 
+ памяти очереди vs стека) и Ex. 7-42.\n- Разобра
+ ть разницу между алгоритмом Кана (очеред
+ ь вершин с in_degree == 0) и обратным post-order DFS дл
+ я топологической сортировки.\n\nПовторен
+ ие и связи: Вспомни граф зависимостей ре
+ сурсов OpenTofu из Stage 1 (I8\, I12) и граф ожидания
+  блокировок (Deadlock) из S1W16.\nГотовность (DoD): 
+ Поняты состояния вершин (undiscovered / discovered / 
+ processed)\, решена Ex. 7-7 и разобраны оба спосо
+ ба топологической сортировки.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w6-wed-20270217@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270217T074500
+DTEND;TZID=Europe/Moscow:20270217T084500
+SUMMARY:[S2W6 Ср] Математика: Инварианты графов
+ \, частичный порядок DAG и классификация р
+ ебер DFS
+DESCRIPTION:Цель: Доказать фундаментальные ин
+ варианты графов\, критерий двудольности 
+ и связь обратных ребер DFS с циклами в орг
+ рафе.\n\nЧто разобрать:\n- MIT 6.042J Part II (гл. Direc
+ ted Graphs & Partial Orders\, Simple Graphs): лемма о рукопож
+ атиях\, связность\, деревья\, изоморфизм\, 
+ двудольность\, отношения частичного пор
+ ядка (posets) и DAG.\n- Skiena Ch. 7.8–7.10 (интервалы в
+ ремени входа/выхода entry[v]\, exit[v] и 4 класса 
+ ребер DFS: tree\, back\, forward\, cross\, pp. 221–233).\n\nЧто 
+ решить / написать:\n- Доказать: (1) лемму о р
+ укопожатиях sum deg(v) = 2|E| и четность числа в
+ ершин нечетной степени\; (2) дерево на |V| в
+ ершинах имеет ровно |V| - 1 ребер (связь с Ex.
+  1-19)\; (3) граф двудолен <=> не содержит цикл
+ ов нечетной длины.\n- Доказать критерий а
+ цикличности орграфа: орграф является DAG <
+ => при DFS нет обратных ребер (back edges к верши
+ не в статусе visiting/gray) <=> существует топол
+ огический порядок.\n- Письменно разобрат
+ ь Skiena Ex. 7-9 (сложность конвертации между м
+ атрицей смежности\, списками смежности и
+  матрицей инцидентности).\n\nПовторение и 
+ связи: Опирается на доказательства по ин
+ дукции (Ex. 1-19 из S2W1) и бинарные отношения 
+ из первой недели.\nГотовность (DoD): Записа
+ ны доказательства 3 инвариантов\, критер
+ ия цикла через back edge и таблица интервало
+ в [entry\, exit] для 4 типов ребер.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w6-fri-20270219@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270219T074500
+DTEND;TZID=Europe/Moscow:20270219T084500
+SUMMARY:[S2W6 Пт] Zig Практика: Плоский граф CSR (Comp
+ ressed Sparse Row)\, BFS и алгоритм Кана
+DESCRIPTION:Цель: Построить кэш-дружелюбное пр
+ едставление графа CSR без единого указате
+ ля и реализовать BFS и топологическую сор
+ тировку Кана.\n\nЧто разобрать:\n- Структур
+ а каталога: w06-graphs/ (csr_graph.zig\, topo_sort.zig).\n- Фо
+ рмат CSR: массив offsets длины |V| + 1 и плоский м
+ ассив соседей edges длины |E| (соседи вершин
+ ы u лежат в непрерывном срезе edges[offsets[u]..off
+ sets[u + 1]]).\n\nЧто решить / написать:\n- Реализ
+ овать сборку CsrGraph из списка ребер за O(|V| +
+  |E|) через подсчет степеней (counting/prefix-sum\, к
+ ак в distribution sort из S2W5!).\n- Реализовать BFS с в
+ осстановлением кратчайшего пути по масс
+ иву parent[] и алгоритм Кана (Kahn's topological sort)\, 
+ возвращающий ошибку error.CycleDetected\, если об
+ работано < |V| вершин.\n- Написать zig test на п
+ устом графе\, дереве\, ромбовидном DAG и гр
+ афе с циклом.\n\nПовторение и связи: CSR уст
+ раняет pointer-chasing (S1W6\, S2W2) и использует пре
+ фиксные суммы из S2W5\; станет ядром Capstone-п
+ ланировщика S2W9.\nГотовность (DoD): zig test зел
+ еный\; CsrGraph и Kahn topoSort работают за строгий 
+ O(V + E) с плоскими буферами.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w6-sat-20270220@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270220T093000
+DTEND;TZID=Europe/Moscow:20270220T120000
+SUMMARY:[S2W6 Сб] Zig Лаба M6: Задачи Скиены (2-Coloring\
+ , детектор циклов\, DAG\, Tarjan SCC)
+DESCRIPTION:Цель: Решить прикладные графовые з
+ адачи конца главы 7 и реализовать реконс
+ трукцию циклов и сильную связность Тарь
+ яна.\n\nЧто разобрать:\n- Skiena Exercises 7.11 (7-11\, 7-1
+ 3\, 7-15\, pp. 237–238)\, Programming Challenge 7-1 (Bicoloring\, p. 242
+ ) и Catalog 18.1–18.2 (pp. 542–548).\n\nЧто решить / нап
+ исать:\n- Математика в коде (Zig): проверить 
+ на сгенерированных графах лемму sum deg(v) == 
+ 2|E| и соотношение Эйлера для лесов |E| == |V| -
+  C\; замерить через bench (S2W1) скорость BFS по Cs
+ rGraph против списков на указателях.\n- Зада
+ чи Скиены на Zig: Ex. 7-15 / Challenge 7-1 (2-coloring расс
+ адка гостей за 2 стола через BFS с выводом 
+ конфликтующего нечетного цикла)\, Ex. 7-11 (в
+ ычисление арифметического DAG с общими по
+ двыражениями за O(V + E)).\n- Продвинутый DFS н
+ а Zig: 3-цветный детектор циклов в орграфе (
+ white/gray/black) с выводом точной цепочки цикла
+  u -> ... -> u (детектор Deadlock / циклических зав
+ исимостей модулей) + алгоритм Тарьяна по
+ иска компонент сильной связности (SCC) за 
+ один проход DFS.\n\nПовторение и связи: Испо
+ льзует Stack(T) из S2W2 в Тарьяне и моделирует 
+ обнаружение Deadlock из S1W16.\nГотовность (DoD): 
+ Решены Ex. 7-15\, 7-11\, 3-цветный детектор с печ
+ атью цикла и Tarjan SCC\, оформлена заметка S2W6
+  + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w7-mon-20270222@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270222T074500
+DTEND;TZID=Europe/Moscow:20270222T084500
+SUMMARY:[S2W7 Пн] Скиена Гл. 8.1–8.3: Остовные дере
+ вья (Прим\, Краскал)\, Union-Find и Дейкстра
+DESCRIPTION:Цель: Понять разницу между минимал
+ ьным остовным деревом (MST) и деревом крат
+ чайших путей\, освоить Union-Find и алгоритмы 
+ поиска путей.\n\nЧто разобрать:\n- Skiena Ch. 8.1
+ –8.3 (pp. 243–263): MST (алгоритмы Прима и Краска
+ ла)\, система непересекающихся множеств U
+ nion-Find\, кратчайшие пути (Дейкстра\, Флойд-
+ Уоршелл\, транзитивное замыкание) + идея 
+ Беллмана-Форда для отрицательных весов.\
+ n- Skiena Catalog 15.5 (Set Data Structures / Union-Find\, p. 459) и 18.3
+ –18.4 (MST & Shortest Path\, pp. 549–558).\n- NEN: [[Минималь
+ ное остовное дерево (Prim\, Kruskal)]]\, [[Кратчай
+ шие пути (Dijkstra\, Floyd-Warshall)]].\n\nЧто решить / н
+ аписать:\n- Письменно: Skiena Ex. 8-16 (сохраняет
+ ся ли дерево кратчайших путей при прибав
+ лении константы +k ко всем ребрам?)\, Ex. 8-17 
+ и 8-18 (контрпример: путь по MST не обязан бы
+ ть кратчайшим путем!).\n- Письменно: Skiena Ex. 
+ 8-24 (почему замена min на max в Дейкстре лома
+ ет поиск самого длинного пути в общем гр
+ афе\, но работает на DAG?).\n\nПовторение и св
+ язи: Сравни BFS по уровням (S2W6\, веса = 1) с во
+ лновым фронтом Дейкстры через очередь с 
+ приоритетом (S2W3) и L3-маршрутизацией сете
+ й (Stage 1 I11).\nГотовность (DoD): Решены задачи-
+ ловушки Ex. 8-16\, 8-17\, 8-18\, 8-24 — четкое понима
+ ние границ применимости MST и Дейкстры.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w7-wed-20270224@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270224T074500
+DTEND;TZID=Europe/Moscow:20270224T084500
+SUMMARY:[S2W7 Ср] Математика: Свойство разреза M
+ ST\, неравенство треугольника и матрицы п
+ утей
+DESCRIPTION:Цель: Доказать оптимальность жадн
+ ого выбора MST через Cut Property\, корректность
+  релаксации Дейкстры и связь степеней ма
+ триц с путями.\n\nЧто разобрать:\n- MIT 6.042J Part
+  II (Simple Graphs -> Spanning Trees) и доказательство Cut 
+ Property методом обмена (exchange argument / от проти
+ вного).\n- Skiena Ch. 8.1.3 (оценка высоты дерева 
+ в Union-Find при объединении по рангу <= log2 n + с
+ жатие путей -> O(alpha(n))\, pp. 250–252).\n\nЧто реши
+ ть / написать:\n- Доказать свойство разрез
+ а (Cut Property): минимальное по весу ребро\, пе
+ ресекающее любой разрез (S\, V \\ S)\, принадл
+ ежит некоторому MST (объединяет доказател
+ ьства Прима и Краскала).\n- Доказать инвар
+ иант Дейкстры при неотрицательных весах
+  w(e) >= 0 (неравенство треугольника d[v] <= d[u] +
+  w(u\, v)) и построить минимальный 3-вершинны
+ й контрпример с отрицательным ребром.\n- 
+ Выписать min-plus матричное умножение (C[i][j] =
+  min_k (A[i][k] + B[k][j])) для задачи Skiena Ex. 8-26 (крат
+ чайший путь ровно из k ребер за O(|V|^3 log k)).\n
+ \nПовторение и связи: Использует метод до
+ казательства от противного и быстрое во
+ зведение в степень из S2W1.\nГотовность (DoD):
+  Доказано Cut Property\, построен контрпример 
+ к Дейкстре с w < 0 и выписана формула min-plus 
+ возведения матрицы в степень k.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w7-fri-20270226@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270226T074500
+DTEND;TZID=Europe/Moscow:20270226T084500
+SUMMARY:[S2W7 Пт] Zig Практика: Взвешенный CSR\, Dijkst
+ ra на куче из S2W3 и UnionFind
+DESCRIPTION:Цель: Собрать быстрый движок Дейкс
+ тры поверх твоих CsrGraph (S2W6) и BinaryHeap (S2W3)\, а 
+ также UnionFind со сжатием путей.\n\nЧто разоб
+ рать:\n- Структура каталога: w07-weighted-graphs/ (un
+ ion_find.zig\, dijkstra.zig).\n- Паттерн ленивого удал
+ ения в Дейкстре без decreaseKey: кладем новую 
+ пару (new_dist\, v) в BinaryHeap и при pop игнорируем 
+ устаревшие записи if (d > dist[u]) continue.\n\nЧто р
+ ешить / написать:\n- Расширить CsrGraph массив
+ ом весов weights: []i64 и реализовать Dijkstra с ле
+ нивой BinaryHeap (из S2W3) и восстановлением мар
+ шрута.\n- Реализовать UnionFind(n) с union-by-rank и pat
+ h compression в find(x) (плоские массивы parent и rank).\n
+ - Написать zig test: несвязные вершины\, граф 
+ с несколькими путями разной длины но раз
+ ного числа ребер\, проверка идемпотентно
+ сти UnionFind.\n\nПовторение и связи: Прямое пе
+ реиспользование твоей BinaryHeap из S2W3 и CsrGraph
+  из S2W6!\nГотовность (DoD): zig test зеленый\; Dijkstr
+ a работает за O((V + E) log V) на твоей куче без 
+ библиотечных костылей.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w7-sat-20270227@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270227T093000
+DTEND;TZID=Europe/Moscow:20270227T120000
+SUMMARY:[S2W7 Сб] Zig Лаба M7: Задачи Скиены (Краск
+ ал\, пути на DAG\, арбитраж Беллмана-Форда)
+DESCRIPTION:Цель: Решить оптимизационные зада
+ чи главы 8: MST Краскала\, линейные пути в DAG
+ \, детекцию отрицательных циклов и матри
+ чные k-шаговые пути.\n\nЧто разобрать:\n- Skien
+ a Exercises 8.8 (8-19\, 8-22\, 8-25\, 8-26\, 8-27\, pp. 279–280).\n\nЧ
+ то решить / написать:\n- Математика в коде 
+ (Zig): решить Ex. 8-26 — кратчайший путь ровно 
+ из k ребер через быстрое возведение матр
+ ицы смежности в степень k в тропическом п
+ олукольце (min\, +) за O(|V|^3 log k).\n- Задачи Ские
+ ны на Zig: алгоритм Краскала MST (сортировка
+  ребер твоим quicksort из S2W5 + UnionFind из пятницы
+ ) и Ex. 8-22 (максимизация габарита груза на 
+ маршруте — bottleneck path через MST/модификацию
+  Дейкстры).\n- Задачи Скиены на Zig: Ex. 8-25 (кр
+ атчайший и самый длинный путь во взвешен
+ ном DAG с отрицательными ребрами за линей
+ ное время O(V + E) через топологическую сор
+ тировку S2W6 — прямой прототип CPM для Capstone!
+ ) и Ex. 8-27 (валютный арбитраж через -ln(rate) и 
+ поиск отрицательного цикла Беллманом-Фо
+ рдом).\n\nПовторение и связи: Сборка модул
+ ей четырех недель сразу: S2W1 (fast pow + ln)\, S2W3 (
+ MinHeap)\, S2W5 (quicksort)\, S2W6 (TopoSort).\nГотовность (DoD)
+ : Решены Краскал\, Ex. 8-25\, 8-26\, 8-27\, оформлен
+ а заметка S2W7 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w8-mon-20270301@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270301T074500
+DTEND;TZID=Europe/Moscow:20270301T084500
+SUMMARY:[S2W8 Пн] Скиена Гл. 10.1–10.3 (+ обзор P vs NP): 
+ Динамическое программирование
+DESCRIPTION:Цель: Понять ДП как поиск пути на н
+ еявном DAG подзадач и научиться отличать 
+ полиномиальные задачи ДП от NP-полных.\n\nЧ
+ то разобрать:\n- Skiena Ch. 10.1–10.3\, 10.5 (pp. 307–325\,
+  329–330): мемоизация vs табуляция снизу вве
+ рх\, расстояние редактирования (Edit Distance) 
+ и восстановление пути\, наибольшая возра
+ стающая подпоследовательность (LIS)\, Subset S
+ um / Knapsack.\n- Короткий обзор без углубления 
+ в SAT-сведения (15 мин): Skiena Ch. 11.1\, 11.9 (pp. 355–357
+ \, 379–382) — редукции\, классы P vs NP и почему 
+ O(nT) в Knapsack псевдополиномиально.\n- NEN: [[При
+ нципы динамического программирования]]\,
+  [[Задача о рюкзаке (Knapsack Problem)]]\, [[NP-полнот
+ а (NP-Completeness)]].\n\nЧто решить / написать:\n- Пи
+ сьменно: Skiena Ex. 10-12a (построить контрприме
+ р к жадному размену монет для номиналов {
+ 1\, 6\, 10} — возврат к идее контрпримеров из
+  S2W1!).\n- Нарисовать таблицу переходов ДП 6x
+ 6 и стрелки предков для расстояния Левен
+ штейна между строками 'steve' и 'setve' (Ex. 10-6).\n\
+ nПовторение и связи: Взгляд на любую табл
+ ицу ДП как на топологический обход неявн
+ ого DAG из S2W6–S2W7 (Ex. 8-25).\nГотовность (DoD): По
+ строен контрпример Ex. 10-12a\, заполнена рук
+ ами таблица Левенштейна с обратным ходо
+ м по предкам.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w8-wed-20270303@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270303T074500
+DTEND;TZID=Europe/Moscow:20270303T084500
+SUMMARY:[S2W8 Ср] Математика: Уравнения Беллман
+ а и сжатие размерности пространства сос
+ тояний
+DESCRIPTION:Цель: Научиться формализовать сос
+ тояния и переходы Беллмана и математиче
+ ски сжимать память ДП с O(n*m) до O(min(n\, m)).\n\n
+ Что разобрать:\n- Три шага проектирования
+  ДП: (1) точное определение состояния DP[...]\
+ , (2) рекуррентное уравнение Беллмана и гр
+ аничные базы\, (3) граф зависимостей ячеек
+  и порядок обхода.\n- Skiena Ch. 10.9 (Когда ДП ко
+ рректно и эффективно: оптимальная подст
+ руктура и полиномиальное число состояни
+ й\, pp. 340–341).\n\nЧто решить / написать:\n- Вып
+ исать уравнения Беллмана и асимптотику 
+ для: Skiena Ex. 10-2 (ограбление домов без сосед
+ ей — O(n) время\, O(1) память)\, Ex. 10-12b (размен 
+ монет)\, Ex. 10-15 (разрезание стержня Rod Cutting) 
+ и Ex. 10-20 (0/1 Subset Sum — почему цикл по весу ид
+ ет справа налево при сжатии в 1D массив!).\n
+ - Доказать тождество Skiena Ex. 10-9b: расстояни
+ е редактирования без замен d(T\, P) = |SCS(T\, P)| 
+ - |LCS(T\, P)| и формулу d_ins_del(T\, P) = |T| + |P| - 2 * |LCS(T
+ \, P)|.\n- Показать по графу зависимостей ст
+ роки i от строки i-1\, почему само значение 
+ Левенштейна считается в 2 строках O(min(n\, m)
+ ) памяти.\n\nПовторение и связи: Сжатие 2D м
+ атрицы в 2 плоские строки возвращает раб
+ очее множество из DRAM обратно в L1-кэш (32 КБ
+ \, Stage 1 S1W6)!\nГотовность (DoD): Выписаны уравн
+ ения Беллмана для 4 задач\, доказано тожд
+ ество Ex. 10-9b и правило обратного прохода 
+ в 1D Knapsack.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w8-fri-20270305@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270305T074500
+DTEND;TZID=Europe/Moscow:20270305T084500
+SUMMARY:[S2W8 Пт] Zig Практика: Расстояние Левенш
+ тейна (O(min(n\,m)) память + реконструкция)
+DESCRIPTION:Цель: Реализовать в Zig как полный с
+ крипт правок (edit script)\, так и двухстрочный
+  zero-inner-alloc расчет расстояния Левенштейна
+ .\n\nЧто разобрать:\n- Структура каталога: w0
+ 8-dp/ (levenshtein.zig).\n- Работа со срезами []const u8 и
+  плоской индексацией 2D таблицы i * (m + 1) + j (
+ row-major order из S1W6).\n\nЧто решить / написать:\n- 
+ Реализовать editDistance(a\, b\, allocator) со сжатием
+  памяти до двух строк O(min(|a|\, |b|)) (обмен ср
+ езов std.mem.swap(&prev\, &curr) без аллокаций внутр
+ и цикла) + расширение Дамерау-Левенштейн
+ а для транспозиции соседних символов (Skie
+ na Ex. 10-6).\n- Реализовать editScript(a\, b\, allocator) по
+  полной матрице с восстановлением после
+ довательности операций Match / Substitute / Insert / 
+ Delete.\n- Покрыть zig test: пустые строки\, идент
+ ичные строки\, транспозиция 'steve' -> 'setve' (Ex.
+  10-6)\, проверка совпадения ответа 2D и 2-стр
+ очной версий.\n\nПовторение и связи: Row-major 
+ адресация и L1-локальность из S1W6 + контрол
+ ь аллокаций через CountingAllocator из S2W1.\nГотов
+ ность (DoD): zig test зеленый\; двухстрочная фу
+ нкция делает ровно 1 аллокацию буфера и с
+ овпадает с полной матрицей.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w8-sat-20270306@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270306T093000
+DTEND;TZID=Europe/Moscow:20270306T120000
+SUMMARY:[S2W8 Сб] Zig Лаба M8: Задачи Скиены (Монет
+ ы\, Рюкзак\, LIS O(n log n)) и CLI-утилита diff
+DESCRIPTION:Цель: Отработать классику ДП из ко
+ нца главы 10\, ускорить LIS бинарным поиско
+ м и собрать построчную утилиту diff.\n\nЧто 
+ разобрать:\n- Skiena Exercises 10.11 (10-9\, 10-12\, 10-20\, pp. 
+ 346–348) и Catalog 21.4\, 21.8 (Approximate String Matching & LCS\, pp.
+  688–692\, 706–708).\n\nЧто решить / написать:\n- М
+ атематика в коде (Zig): сравнить на бенчмар
+ ке (S2W1) top-down мемоизацию через твою HashMap (S2W
+ 4) против bottom-up табуляции на плоском срез
+ е\; проверить на случайных строках тожде
+ ство Ex. 10-9b.\n- Задачи Скиены на Zig: Ex. 10-12b (м
+ инимальный размен монет с выводом набор
+ а монет)\, Ex. 10-20 (1D булев/счетный Subset-Sum / Knap
+ sack за O(nT) с проходом справа налево).\n- Про
+ двинутое ДП + Системный синтез на Zig: (1) LIS 
+ за O(n log n) (Patience Sorting с использованием твое
+ го lowerBound из S2W5 вместо наивного O(n^2))\; (2) Ex. 
+ 10-9 — мини-утилита построчного diff двух фа
+ йлов на базе LCS\, хеширования строк (S2W4) и 
+ буферизованного чтения 4 КБ RIO из Stage 1 (S1W15
+ /S1W17)!\n\nПовторение и связи: Красивейшее п
+ ересечение Stage 1 (RIO буферизация S1W15) + S2W4 (х
+ еш строк) + S2W5 (lowerBound) + S2W8 (LCS/DP).\nГотовност
+ ь (DoD): Работают монеты\, Knapsack\, LIS за O(n log n) 
+ и построчный diff двух файлов\; оформлена з
+ аметка S2W8 + блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w9-mon-20270308@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270308T074500
+DTEND;TZID=Europe/Moscow:20270308T084500
+SUMMARY:[S2W9 Пн] Capstone Архитектура: Проектирова
+ ние многопоточного DAG-планировщика зада
+ ч
+DESCRIPTION:Цель: Спроектировать архитектуру\,
+  формат графа и контракты ошибок многопо
+ точного движка исполнения DAG-задач (мини-
+ OpenTofu / Ninja).\n\nЧто разобрать:\n- Skiena Ch. 13 (How to 
+ Design Algorithms\, pp. 429–433) и Catalog 17.9 (Job Scheduling\, pp. 5
+ 34–536)\, 18.2 (Topological Sorting\, pp. 546–548).\n- Повтори
+ ть примитивы синхронизации из Stage 1 S1W16: std
+ .Thread\, std.Io.Mutex\, std.Io.Condition\, std.atomic.Value и прави
+ ло защиты от spurious wakeups.\n\nЧто решить / напи
+ сать:\n- Спроектировать модули в w09-capstone-dag
+ -scheduler/: dag.zig (CSR + парсер задач с длительно
+ стями)\, cpm.zig (расчет критического пути)\, s
+ cheduler.zig (пул воркеров и очередь готовых у
+ злов)\, main.zig.\n- Определить строгие error sets (e
+ rror{CycleDetected\, UnknownTask\, InvalidWeight\, TaskExecutionFailed}) 
+ и стратегию памяти (одна Arena из S1W14 на фаз
+ у парсинга/графа\, 0 аллокаций во время па
+ раллельного исполнения!).\n\nПовторение и 
+ связи: Объединяет архитектуру CLI без лиш
+ них аллокаций из Stage 1 Capstone (hexdump\, S1W17) и гр
+ аф ресурсов OpenTofu (I8\, I12).\nГотовность (DoD): З
+ афиксирована спецификация входа\, струк
+ туры данных и диаграмма переходов состо
+ яний задачи (Pending -> Ready -> Running -> Done).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w9-wed-20270310@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270310T074500
+DTEND;TZID=Europe/Moscow:20270310T084500
+SUMMARY:[S2W9 Ср] Математика Capstone: Метод критич
+ еского пути (CPM) и теорема Брента / Амдала
+DESCRIPTION:Цель: Вывести уравнения прямого/об
+ ратного прохода CPM на взвешенном DAG и тео
+ ретические границы параллельного ускор
+ ения.\n\nЧто разобрать:\n- MIT 6.042J Part II (Directed Gr
+ aphs & Partial Orders -> Parallel Task Scheduling: Work T_1\, Span / Criti
+ cal Path T_inf\, теорема декомпозиции антицепе
+ й).\n- Skiena Ch. 5.7 (Parallel Algorithms & Pitfalls of Parallelism / з
+ акон Амдала\, pp. 159–161).\n\nЧто решить / напи
+ сать:\n- Выписать уравнения ДП на DAG: прямо
+ й проход Earliest Start / Finish (ES[v] = max_{(u\,v)} EF[u]\, EF[v
+ ] = ES[v] + w[v]\, T_inf = max EF[v]) и обратный проход Lat
+ est Start / Finish (LF[u] = min_{(u\,v)} LS[v]\, LS[u] = LF[u] - w[u]).\n-
+  Доказать\, что резерв времени slack[v] = LS[v] - 
+ ES[v] >= 0\, а вершины с slack[v] == 0 образуют крит
+ ический путь длины T_inf\, который невозмож
+ но ускорить добавлением ядер.\n- Доказать
+  нижнюю оценку параллельного времени на 
+ p ядрах T_p >= max(T_1 / p\, T_inf) и верхнюю оценку ж
+ адного планировщика Брента-Грэма T_p <= T_1 /
+  p + T_inf\; вручную просчитать тестовый DAG из
+  8–10 задач для будущих unit-тестов.\n\nПовто
+ рение и связи: Прямое развитие линейного
+  ДП по топологическому порядку DAG из S2W6\, S
+ 2W7 (Ex. 8-25) и S2W8 + закон Амдала из S1W16.\nГотовн
+ ость (DoD): На бумаге полностью обсчитан эт
+ алонный DAG из 8–10 узлов (ES\, EF\, LS\, LF\, slack\, T_1
+ \, T_inf\, границы T_p для p=1\,2\,4).
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w9-fri-20270312@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270312T074500
+DTEND;TZID=Europe/Moscow:20270312T084500
+SUMMARY:[S2W9 Пт] Zig Практика: Однопоточное ядро
+  Capstone — парсер DAG\, детектор циклов и CPM
+DESCRIPTION:Цель: Реализовать и протестироват
+ ь детерминированное аналитическое ядро 
+ планировщика: парсинг\, 3-цветную проверк
+ у ацикличности и расчет CPM.\n\nЧто разобра
+ ть:\n- Переиспользование наработок Stage 2: с
+ троковый хеш-словарь имен задач (S2W4)\, пло
+ ский CsrGraph и 3-цветный DFS / алгоритм Кана (S2W
+ 6)\, ДП на DAG (S2W7/S2W8).\n\nЧто решить / написать:
+ \n- Реализовать парсер текстового описан
+ ия задач (имя\, вес в мс\, список зависимос
+ тей) в CsrGraph через Arena-аллокатор.\n- Подключ
+ ить валидатор ацикличности с печатью то
+ чного маршрута цикла при ошибке (A -> B -> C ->
+  A).\n- Реализовать прямой и обратный прохо
+ д CPM: расчет ES\, EF\, LS\, LF\, slack для каждой зад
+ ачи\, полного объема работы T_1 и критичес
+ кого пути T_inf.\n- Написать zig test\, сверяющий
+  все числа с ручным расчетом среды.\n\nПов
+ торение и связи: Синтез S1W14 (Arena)\, S2W4 (HashMap)\
+ , S2W6 (CSR + Cycle trace + TopoSort) и S2W8 (DP).\nГотовность 
+ (DoD): zig test зеленый\; CLI в режиме --plan выводит
+  критический путь\, резервы времени slack и 
+ теоретические границы T_p.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2w9-sat-20270313@systems-journey.local
+DTSTAMP:20261217T050000Z
+DTSTART;TZID=Europe/Moscow:20270313T093000
+DTEND;TZID=Europe/Moscow:20270313T120000
+SUMMARY:[S2W9 Сб] Zig Лаба M9 (Финал Stage 2): Многопот
+ очный пул воркеров и проверка закона Бре
+ нта
+DESCRIPTION:Цель: Запустить параллельное испо
+ лнение DAG на пуле потоков с приоритетом к
+ ритического пути и экспериментально под
+ твердить границы Брента.\n\nЧто разобрать
+ :\n- Финальная интеграция Stage 1 + Stage 2: поток
+ и\, мьютексы\, условные переменные и атом
+ ики (S1W16) + очередь с приоритетом по наиме
+ ньшему LS/slack (S2W3) + монотонный таймер (S2W1).\n
+ \nЧто решить / написать:\n- Реализовать bounde
+ d worker pool на p потоках (std.Thread + Mutex + Condition + Bina
+ ryHeap готовых задач с приоритетом по крити
+ ческому пути / минимальному LS).\n- Реализо
+ вать атомарное/синхронизированное умен
+ ьшение remaining_deps детей по завершении зада
+ чи и корректное завершение всех воркеро
+ в (graceful shutdown / propagation ошибки при падении у
+ зла).\n- Математика в коде (Zig): прогнать си
+ нтетический DAG с известными T_1 и T_inf на p = 1
+ \, 2\, 4\, 8 потоках (-parallelism=p\, как в OpenTofu I8!)\, з
+ америть реальное wall-clock время T_p и провер
+ ить неравенство max(T_1/p\, T_inf) <= T_p <= T_1/p + T_inf.\
+ n- Проверить через CountingAllocator\, что во врем
+ я фазы исполнения воркерами делается 0 д
+ инамических аллокаций.\n\nПовторение и св
+ язи: Полное замыкание Stage 1 (аллокаторы\, к
+ эши\, потоки\, мьютексы\, CLI) и всего Stage 2 (а
+ симптотика\, кучи\, хеши\, графы\, ДП\, CPM) пе
+ ред выходом в распределенные системы Stage
+  3!\nГотовность (DoD): Многопоточный DAG-плани
+ ровщик проходит все тесты и бенчмарк зак
+ она Брента\; оформлена финальная заметка
+  Stage 2 Capstone + итоговый блиц.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 10 минут занятие Stage 2 (Skiena / Math 
+ / Zig)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
